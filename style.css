@@ -1,0 +1,234 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100%;
+    /* Cambiamos overflow: hidden a auto para que se pueda scrollear en el celu si el texto es largo */
+    overflow-y: auto; 
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #ffe0e9, #fff0f5);
+    color: #333;
+}
+
+.page {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100%; /* Para que ocupe todo el alto pero pueda crecer */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box; /* Evita que el padding rompa el ancho */
+}
+
+.page.active {
+    display: flex;
+}
+
+/* EL CORAZÓN ORIGINAL (PERFECTO) */
+.main-heart {
+    background: #ffb7c5;
+    width: 300px;
+    height: 300px;
+    position: relative;
+    transform: rotate(-45deg);
+    margin: 80px auto 40px auto; 
+    box-shadow: 0 0 20px rgba(255,183,197,0.8);
+    cursor: pointer;
+}
+
+.main-heart::before, .main-heart::after {
+    content: "";
+    background: #ffb7c5;
+    border-radius: 50%;
+    position: absolute;
+    width: 300px;
+    height: 300px;
+}
+
+.main-heart::before { top: -150px; left: 0; }
+.main-heart::after { left: 150px; top: 0; }
+
+.text-content {
+    position: absolute;
+    left: 225px;
+    top: 75px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 10;
+    text-align: center;
+    color: white;
+    width: 320px; /* Un poco más ajustado para celu */
+}
+
+.text-content h1 {
+    margin: 0 0 10px 0;
+    font-size: 2rem; /* Tamaño penitas más chico */
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.1); 
+}
+
+.text-content p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Botones */
+.nav-btn {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 12px 25px;
+    border: none;
+    background-color: #ff6b81;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Página 2 */
+.card-container {
+    display: flex;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 900px; /* Límite para pantallas grandes */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.text-card {
+    flex: 1;
+    background-color: #fff0f5;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ffb7c5;
+}
+
+/* Corrección de la anidación del texto */
+.text-card .text-1 {
+    text-align: left;
+    line-height: 1.5;
+}
+
+.photo-placeholder {
+    flex: 1;
+    border: 2px dashed #ffb7c5;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+/* Las imágenes dentro de la tarjeta se ajustan solas */
+.photo-placeholder img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Página 3 (Cascada) */
+#cascadeContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.falling-heart {
+    position: absolute;
+    font-size: 2em;
+    color: #ff6b81;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Página 4 */
+.photo-placeholder-harry {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.hary-chad {
+    max-width: 90%; /* Mucho mejor que 1000px */
+    max-height: 50vh; /* No va a ocupar más de la mitad de la altura de la pantalla */
+    object-fit: cover;
+    border-radius: 10px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    display: block; 
+    margin: 0 auto; 
+}
+
+#cascadeContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50; /* Para que caigan por encima de todo */
+}
+
+.falling-heart {
+    position: absolute;
+    font-size: 2em;
+    color: #ff6b81;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   PÁGINA 4: CORAZÓN FINAL
+   ========================================= */
+
+
+footer { 
+    margin-top: auto; /* Empuja el footer al fondo si hay espacio */
+    padding: 20px;
+    font-size: 0.8em; 
+    color: #666;
+}
+
+/* =========================================
+   ADAPTACIÓN PARA CELULARES (Magia Responsive)
+   ========================================= */
+@media (max-width: 768px) {
+    /* La tarjeta de texto y la foto ahora se apilan verticalmente */
+    .card-container {
+        flex-direction: column; 
+        padding: 15px;
+    }
+
+    .text-content h1 {
+        font-size: 1.6rem; /* Achicamos un poco el texto del corazón 1 */
+    }
+
+    .final-heart h2 {
+        font-size: 1.2rem; /* Achicamos un poco el texto del corazón final */
+    }
+    
+    .final-heart p {
+        font-size: 0.9rem;
+    }
+}

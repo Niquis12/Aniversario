@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="page1" class="page active">
+        <div class="main-heart clickable" onclick="nextPage(2)">
+            
+            <div class="text-content">
+                <h1>¡Feliz Aniversario,<br>Te Amo Mucho!</h1>
+                <p>(Apretá el corazón para continuar)</p>
+            </div>
+
+        </div>
+        
+    </section>
+
+    <section id="page2" class="page">
+        <div class="card-container">
+            <div class="text-card">
+                <h2>Nuestro Primer Año</h2>
+                <p class="text-1">Se cumple un año de amor y alegría con sus momentos lindos y los no tan lindos, pero más allá de eso me quedo con todo lo que aprendo a tu lado, con todas las risas que me sacas, todos los ronquidos que te aguantas. Por más que te haga enojar,yo se que amás igual que yo a vos y también te quiero agradecer por intentar adaptarte a mi intensidad de meloso y goma, que se que te cuesta mucho.</p>
+                <p>Cada día aprendo con vos, y me siento afortunado de tenerte a mi lado.</p>
+                <p>Por más aniversarios Juntos</p>
+            </div>
+            <div class="photo-placeholder">
+                <p><img src="Papoi.jpg" alt="foto de Papoi"></p>
+                </div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(3)">Siguiente</button>
+    </section>
+
+    <section id="page3" class="page">
+        <div class="photo-placeholder-harry">
+            <p><img class="hary-chad" src="Gemini_Generated_Image_2q2ds62q2ds62q2d.png" alt=""></p>
+        </div>
+        <div class="interactive-container">
+            <p>Hasta este pedazo de chad sabe que es nuestro aniversario.</p>
+            
+        </div>
+        <div id="cascadeContainer"></div>
+        <button class="nav-btn" onclick="nextPage(4)">Finalizar -></button>
+    </section>
+
+    
+
+    <script src="script.js"></script>
+</body>
+</html>
